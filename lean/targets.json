@@ -24,6 +24,30 @@
           "value": "该递推式使任意大宽度下的合法数组计数可通过二阶递推完成，并由前四项确定普通生成函数。"
         }
       },
+      "review": {
+        "boundary_cases": "OEIS OFFSET 1,1 starts the sequence at width one. The first recurrence index m = 5 corresponds to n = 0 and uses widths five, four and three. The bond predicates stop at the last available column or row.",
+        "correspondence": {
+          "conclusion": "At width m the integer count is five times the count at width m minus one, minus twice the count at width m minus two.",
+          "correspondence": "The substitution m = n + 5 gives offsets n + 5, n + 4 and n + 3. The filtered cardinality implements a, and the casts preserve the signed recurrence arithmetic.",
+          "definitions": "The filtered cardinality ranges over all functions from Fin 3 × Fin k to Fin 3 and keeps exactly those satisfying the horizontal and antidiagonal bond predicates.",
+          "hypotheses": "The count uses exactly three rows and the entries zero, one and two. Each bond is constrained when both endpoints lie inside the array. Every recurrence width is a positive integer greater than four.",
+          "reviewer": "site-review-PON5NiO0iIiQQbUzmOmP-fckkaymC3iXYbldvIYhAJ0",
+          "scope": "The goal is the first FORMULA line of A233156. Barker’s generating function follows from the recurrence with the four initial counts and is cited with its own attribution.",
+          "source_statement": "The NAME, OFFSET and first FORMULA line of OEIS A233156 specify the labelled three-row sum-exclusion count and its empirical recurrence for every width greater than four."
+        },
+        "dependencies": "The target imports Mathlib for finite functions, filtering, cardinalities and integer casts. The separately supplied proof cites the pinned TrureTuring recurrence for the same literal count.",
+        "domains": "Rows, columns and entries use finite types of sizes three, k and three. The recurrence uses a natural parameter and integer arithmetic after casting the cardinalities.",
+        "evidence": {
+          "audit_sha256": "579b0fd28b46bb73bbb13320a41f75db20479852dadadf2987b2d7ccb2b3e77e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6ebb7062f19e57cae63a94fa977a8c2828fe1dfa4f2eb8ab5ccca11e8d194681"
+        },
+        "nonvacuity": "There is an all-zero admissible array at every positive width. The recurrence quantifier covers all widths from five onward, including the first width at n = 0.",
+        "preparer": "site-publication-0bf8b221c542767384765935d51dd6eec3eaacce",
+        "reviewer": "site-review-PON5NiO0iIiQQbUzmOmP-fckkaymC3iXYbldvIYhAJ0",
+        "source_sha256": "8d2d8584151bbc798c81c0250d6e7188c5f9369e16d4c6e4c834773971725297",
+        "target_digest": "40fc042fccb69d78cd08c79681ba4c0a4958ce1d415dc20750412c43c7369d6a"
+      },
       "source": {
         "authors": [
           "R. H. Hardin"
@@ -34,7 +58,7 @@
         "revision": "0bf8b221c542767384765935d51dd6eec3eaacce",
         "sha256": "8d2d8584151bbc798c81c0250d6e7188c5f9369e16d4c6e4c834773971725297"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "40fc042fccb69d78cd08c79681ba4c0a4958ce1d415dc20750412c43c7369d6a"
     }
   }
