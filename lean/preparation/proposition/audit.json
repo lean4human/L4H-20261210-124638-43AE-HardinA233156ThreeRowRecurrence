@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Width one belongs to the source sequence and has no bonds because both bond types require a second column. Every lagged width of the recurrence is at least three.",
+      "clause": "labelled_count",
+      "conclusion": "The cardinality in count is the source function a(m) at each positive width appearing in the recurrence.",
+      "definitions": "The finite function type describes labelled positions and encodes the entries zero, one and two. Counting the filtered universe counts each legal assignment once.",
+      "dependencies": "Mathlib supplies the finite enumeration and cardinality. Hardin233156.legal supplies the precise membership condition for the filter.",
+      "hypotheses": "Legal tests exactly the two source bond conditions. Label permutations are counted as separate assignments whenever they produce distinct functions.",
+      "nonvacuity": "At any positive width the all-zero function survives the filter because the sum on every constrained bond is zero.",
+      "quantifiers": "The source defines the count at each positive width, with the height fixed at three and every position assigned one entry.",
+      "scope_and_credit": "The literal labelled three-row arrays are those of the NAME and OFFSET of Hardin’s A233156 entry and form row three of A233155.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A last-column entry has no right neighbour, and a width-one row has no horizontal bond at all.",
+      "clause": "horizontal_bonds",
+      "conclusion": "The horizontal sum must differ from two, which is equivalent to excluding a neighbour of value two minus the current entry.",
+      "definitions": "The adjacent positions are (i,j) and (i,j+1). Reading the finite entries through val gives their ordinary natural-number sum.",
+      "dependencies": "Hardin233156.legal calls rowLegal on the restriction of each array to its current row. Fin provides the in-range column indices.",
+      "hypotheses": "The bound on j plus one is the source requirement that the two horizontal positions be inside the array.",
+      "nonvacuity": "The constraint has content at width two, where entries one and one in adjacent columns are forbidden. An all-zero row remains legal.",
+      "quantifiers": "The legal predicate applies rowLegal to every row. Within each row the condition applies to every column index j whose successor exists.",
+      "scope_and_credit": "The horizontal condition is the first direction named in the NAME of Hardin’s A233156 entry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The bottom row has no successor, and the rightmost column cannot serve as the left endpoint column. A single column has no such bond.",
+      "clause": "antidiagonal_bonds",
+      "conclusion": "The sum of the upper-right and lower-left entries must differ from two under ordinary addition.",
+      "definitions": "Compatible reads the upper row at the right-hand position (i,j+1) and the lower row at the left-hand position (i+1,j).",
+      "dependencies": "Lean lines 23–24 supply the ordered pair of consecutive rows to compatible. The column bound in compatible keeps the right-hand entry in range.",
+      "hypotheses": "Legal supplies the successor-row bound, and compatible supplies the successor-column bound, so both endpoints belong to the array.",
+      "nonvacuity": "The width-two strip has antidiagonal bonds. Placing ones at an upper-right and lower-left pair violates the condition, while all zeros satisfy it.",
+      "quantifiers": "For each row i with a successor, compatible checks every column j for which j plus one is also a valid column.",
+      "scope_and_credit": "The antidiagonal direction in Hardin’s A233156 NAME is the upper-right to lower-left direction in the frozen statement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0 the target asserts exactly the width-five recurrence using widths four and three on the right-hand side.",
+      "clause": "width_range",
+      "conclusion": "The integer equation is required throughout the full stated width range, with one Lean instance for each source width.",
+      "definitions": "The target count at n plus five represents a(m). The two lagged counts at n plus four and n plus three represent a(m-1) and a(m-2).",
+      "dependencies": "The index convention uses natural addition in the arguments of count and casts the resulting cardinalities to integers.",
+      "hypotheses": "A source integer strictly greater than four has m minus five nonnegative, and every natural n plus five is strictly greater than four.",
+      "nonvacuity": "The quantifier contains n = 0 and all its successors and has no premise whose failure could remove a required width.",
+      "quantifiers": "The source says every integer m greater than four. The universal natural parameter selects exactly these m by adding five.",
+      "scope_and_credit": "The threshold is specified by the first FORMULA line of A233156. The substitution explains the change of index name from the OEIS entry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n = 0, the expression is a(5) = 5a(4) minus 2a(3). Both lagged widths are inside the positive-width sequence.",
+      "clause": "integer_recurrence",
+      "conclusion": "The present count equals five times the one-step lag minus two times the two-step lag. This is the positive proposition requested by the source.",
+      "definitions": "Each occurrence of count is the same filtered cardinality, and its cast to ℤ turns the right-hand subtraction into integer subtraction.",
+      "dependencies": "The statement uses the frozen literal count and integer arithmetic. The separately cited TrureTuring result has the same equality and index shift.",
+      "hypotheses": "The preceding definitions fix the array model and the natural index shift fixes the source range. The equation requires no initial-value hypotheses.",
+      "nonvacuity": "The equation compares actual finite counts at three in-range widths. At the first index all three legal-array sets contain the all-zero array.",
+      "quantifiers": "The same signed equality is asserted for every natural parameter n and hence for every source width m greater than four.",
+      "scope_and_credit": "The empirical equality is recorded in Hardin’s OEIS entry. Barker’s rational generating function and the TrureTuring proof receive their own credit.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6ebb7062f19e57cae63a94fa977a8c2828fe1dfa4f2eb8ab5ccca11e8d194681",
+  "repository": "lean4human/L4H-20261210-124638-43AE-HardinA233156ThreeRowRecurrence",
+  "reviewer_operation": "site-review-PON5NiO0iIiQQbUzmOmP-fckkaymC3iXYbldvIYhAJ0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The saved A233156 NAME, OFFSET and first FORMULA line specify a literal labelled three-row array count with two adjacency directions and an integer recurrence for every width greater than four. The frozen README states the value set, both in-bounds bond conditions, the width range and the signed equality. The target counts the filtered finite functions and imposes precisely the same equality at m = n + 5. The second FORMULA line records Barker’s equivalent generating-function formulation given the listed first four terms. The review checks the full recurrence as the registered proposition.",
+  "source_digest": "8d2d8584151bbc798c81c0250d6e7188c5f9369e16d4c6e4c834773971725297",
+  "target_id": "proposition"
+}
